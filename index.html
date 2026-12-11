@@ -2,125 +2,298 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mon Poulet Frais — Nos prix</title>
-  <meta name="description" content="Mon Poulet Frais : la qualité à petit prix ! Poulet entier, cuisses, ailes, gésiers… Livraison partout à Bamako.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mon Poulet Frais — Nos prix | Bamako</title>
+  <meta name="description" content="Mon Poulet Frais : la qualité à petit prix ! Poulet entier, blanc, cuisses, ailes, gésiers, pintade, lapin… Commande sur WhatsApp au 77 53 22 53, livraison partout à Bamako.">
+  <meta name="theme-color" content="#1f6b2c">
   <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Aperçu quand on partage le lien (WhatsApp, Facebook…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mon Poulet Frais — Nos prix">
+  <meta property="og:description" content="La qualité à petit prix ! Commandez sur WhatsApp, livraison partout à Bamako.">
+  <meta property="og:url" content="https://ddicko.github.io/mon-poulet-frais/">
+  <meta property="og:image" content="https://ddicko.github.io/mon-poulet-frais/assets/partage.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Mon Poulet Frais",
+    "slogan": "La qualité à petit prix !",
+    "telephone": "+223 77 53 22 53",
+    "image": "https://ddicko.github.io/mon-poulet-frais/assets/partage.jpg",
+    "url": "https://ddicko.github.io/mon-poulet-frais/",
+    "address": { "@type": "PostalAddress", "streetAddress": "Kalaban Coura ACI", "addressLocality": "Bamako", "addressCountry": "ML" },
+    "areaServed": "Bamako",
+    "sameAs": ["https://www.facebook.com/monpouletfrais"]
+  }
+  </script>
+
   <style>
     :root {
       --vert: #1f6b2c;
       --vert-fonce: #124a1b;
-      --vert-clair: #e8f5e3;
+      --vert-clair: #eef7ea;
       --jaune: #ffe14d;
+      --rouge: #b22222;
+      --wa: #25d366;
       --texte: #1b2a1d;
+      --gris: #5a6b5c;
+      --rayon: 16px;
+      --ombre: 0 2px 10px rgba(18, 74, 27, .10);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
       color: var(--texte);
       background: var(--vert-clair);
-      line-height: 1.4;
+      line-height: 1.45;
+      padding-bottom: 6rem;
     }
-    header {
-      background: linear-gradient(160deg, var(--vert) 0%, var(--vert-fonce) 100%);
-      color: #fff;
-      text-align: center;
-      padding: 1.5rem 1rem 2rem;
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; }
+    img { display: block; max-width: 100%; }
+
+    /* ---------- Barre du haut ---------- */
+    .barre {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(18, 74, 27, .96); backdrop-filter: blur(6px);
+      color: #fff; display: flex; align-items: center; gap: .6rem;
+      padding: .5rem 1rem;
     }
-    header img { width: 120px; height: 120px; border-radius: 50%; background: #fff; }
-    header h1 { font-size: 2rem; margin-top: .5rem; letter-spacing: .02em; }
-    header h1 span { color: var(--jaune); font-style: italic; }
-    header p { font-size: 1.1rem; font-style: italic; opacity: .95; }
-    .atouts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
+    .barre img { width: 38px; height: 38px; border-radius: 50%; background: #fff; }
+    .barre strong { font-size: 1.05rem; flex: 1; }
+    .barre strong span { color: var(--jaune); font-style: italic; }
+    .barre a {
+      background: var(--wa); color: #fff; text-decoration: none; font-weight: 700;
+      padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; white-space: nowrap;
+    }
+
+    /* ---------- En-tête ---------- */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255,225,77,.25), transparent 40%),
+        linear-gradient(160deg, #2e8b3e 0%, var(--vert) 45%, var(--vert-fonce) 100%);
+      color: #fff; text-align: center;
+      padding: 2rem 1rem 3.5rem;
+      clip-path: ellipse(140% 100% at 50% 0%);
+    }
+    .hero > img {
+      width: 140px; height: 140px; margin: 0 auto; border-radius: 50%; background: #fff;
+      box-shadow: 0 0 0 6px var(--jaune), 0 8px 24px rgba(0,0,0,.3);
+    }
+    .hero h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; margin-top: 1rem; letter-spacing: .01em; }
+    .hero h1 span { display: block; color: var(--jaune); font-style: italic; font-size: 1.2em; text-shadow: 3px 3px 0 var(--vert-fonce); }
+    .hero .slogan { font-size: 1.2rem; font-style: italic; margin-top: .3rem; }
+    .atouts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1.1rem 0 1.4rem; }
     .atouts li {
-      list-style: none; background: var(--jaune); color: var(--vert-fonce);
-      font-weight: 700; padding: .3rem .8rem; border-radius: 999px; font-size: .9rem;
+      list-style: none; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35);
+      font-weight: 700; padding: .3rem .85rem; border-radius: 999px; font-size: .9rem;
     }
-    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
-    h2 { color: var(--vert); font-size: 1.3rem; margin: 1.5rem 0 .75rem; }
-    h2:first-child { margin-top: 0; }
-    .grille {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: .75rem;
+    .cta { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem; border: 0; cursor: pointer;
+      font: inherit; font-weight: 800; text-decoration: none;
+      padding: .8rem 1.3rem; border-radius: 999px; font-size: 1.05rem;
+      transition: transform .1s ease;
     }
+    .btn:active { transform: scale(.97); }
+    .btn-jaune { background: var(--jaune); color: var(--vert-fonce); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-blanc { background: #fff; color: var(--vert-fonce); }
+    .btn-contour { background: transparent; color: #fff; border: 2px solid #fff; }
+
+    /* ---------- Contenu ---------- */
+    main { max-width: 1040px; margin: 0 auto; padding: .5rem 1rem 0; position: relative; }
+    .maj { text-align: center; color: var(--gris); font-size: .9rem; margin-bottom: 1rem; }
+    .onglets {
+      display: flex; gap: .5rem; justify-content: center; margin-bottom: 1rem;
+      position: sticky; top: 54px; z-index: 10; padding: .5rem 0;
+      background: linear-gradient(var(--vert-clair) 70%, transparent);
+    }
+    .onglets a {
+      background: #fff; color: var(--vert-fonce); text-decoration: none; font-weight: 700;
+      padding: .5rem 1rem; border-radius: 999px; box-shadow: var(--ombre); font-size: .95rem;
+    }
+    h2 {
+      color: var(--vert-fonce); font-size: 1.4rem; margin: 1.8rem 0 .8rem;
+      display: flex; align-items: center; gap: .5rem; scroll-margin-top: 110px;
+    }
+    h2::after { content: ""; flex: 1; height: 3px; background: linear-gradient(90deg, var(--jaune), transparent); border-radius: 3px; }
+
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
     .produit {
-      background: #fff; border-radius: 14px; overflow: hidden;
-      box-shadow: 0 2px 6px rgba(0,0,0,.08);
-      display: flex; flex-direction: column;
+      background: #fff; border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre);
+      display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s;
+      border: 2px solid transparent;
     }
-    .produit .nom {
-      background: var(--vert); color: #fff; font-weight: 700;
-      padding: .7rem .9rem; font-size: 1.05rem;
+    .produit:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(18,74,27,.16); }
+    .produit.choisi { border-color: var(--wa); }
+    .produit .photo { position: relative; aspect-ratio: 16 / 9; background: #dfeedd; overflow: hidden; }
+    .produit .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      position: absolute; top: .6rem; left: .6rem; background: var(--rouge); color: #fff;
+      font-size: .75rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; text-transform: uppercase;
     }
-    .produit .prix {
-      padding: .8rem .9rem; font-size: 1.35rem; font-weight: 800; color: var(--vert-fonce);
+    .produit .corps { padding: .8rem .9rem .9rem; display: flex; flex-direction: column; gap: .55rem; flex: 1; }
+    .produit h3 { font-size: 1.08rem; }
+    .prix {
+      align-self: flex-start; background: var(--jaune); color: var(--vert-fonce);
+      font-weight: 900; font-size: 1.25rem; padding: .15rem .65rem; border-radius: 8px;
       font-variant-numeric: tabular-nums;
     }
-    .produit .prix small { font-size: .85rem; font-weight: 600; color: #4a5d4c; }
+    .prix small { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .quantite { display: flex; align-items: center; gap: .5rem; margin-top: auto; }
+    .quantite button {
+      width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer;
+      font-size: 1.4rem; font-weight: 800; line-height: 1;
+      background: var(--vert-clair); color: var(--vert-fonce);
+    }
+    .quantite button.plus { background: var(--vert); color: #fff; }
+    .quantite button:disabled { opacity: .35; cursor: default; }
+    .quantite output { min-width: 4.5rem; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .quantite .sous-total { margin-left: auto; color: var(--gris); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Étapes ---------- */
+    .etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; counter-reset: etape; }
+    .etape { background: #fff; border-radius: var(--rayon); padding: 1rem 1rem 1rem 3.6rem; position: relative; box-shadow: var(--ombre); }
+    .etape::before {
+      counter-increment: etape; content: counter(etape);
+      position: absolute; left: 1rem; top: 1rem; width: 2rem; height: 2rem; border-radius: 50%;
+      background: var(--vert); color: var(--jaune); font-weight: 900; display: grid; place-items: center;
+    }
+    .etape strong { display: block; color: var(--vert-fonce); }
+    .etape p { color: var(--gris); font-size: .95rem; }
+
+    /* ---------- Contact ---------- */
     .contact {
-      margin-top: 2rem; background: var(--vert); color: #fff; border-radius: 14px;
-      padding: 1.25rem; display: grid; gap: .75rem; text-align: center;
+      margin-top: 2rem; background: linear-gradient(160deg, var(--vert), var(--vert-fonce));
+      color: #fff; border-radius: var(--rayon); padding: 1.5rem; text-align: center;
+      display: grid; gap: .9rem;
     }
-    .contact a.btn {
-      display: inline-block; background: var(--jaune); color: var(--vert-fonce);
-      font-weight: 800; text-decoration: none; padding: .75rem 1.25rem;
-      border-radius: 999px; font-size: 1.2rem;
+    .contact .infos { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; font-size: 1.05rem; }
+    .contact .slogan2 { color: var(--jaune); font-style: italic; font-weight: 800; font-size: 1.3rem; }
+    .contact .cta .btn { font-size: 1rem; }
+
+    details { margin-top: 1.5rem; background: #fff; border-radius: var(--rayon); padding: 1rem; box-shadow: var(--ombre); }
+    summary { cursor: pointer; color: var(--vert-fonce); font-weight: 800; }
+    details img { width: 100%; max-width: 560px; margin: 1rem auto 0; border-radius: 10px; }
+    footer { text-align: center; padding: 2rem 1rem 1rem; color: var(--gris); font-size: .9rem; }
+
+    /* ---------- Panier (barre du bas) ---------- */
+    .panier {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+      background: #fff; box-shadow: 0 -4px 18px rgba(0,0,0,.15);
+      display: flex; align-items: center; gap: .8rem;
+      transform: translateY(110%); visibility: hidden; transition: transform .25s ease, visibility .25s;
     }
-    .contact .boutons { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
-    .contact a.btn.wa { background: #25d366; color: #fff; }
-    details { margin-top: 1.5rem; }
-    summary { cursor: pointer; color: var(--vert); font-weight: 700; }
-    details img { width: 100%; max-width: 600px; display: block; margin: 1rem auto 0; border-radius: 10px; }
+    .panier.visible { transform: none; visibility: visible; }
+    .panier .resume { flex: 1; line-height: 1.2; }
+    .panier .resume small { color: var(--gris); display: block; }
+    .panier .resume strong { font-size: 1.2rem; color: var(--vert-fonce); font-variant-numeric: tabular-nums; }
+    .panier .vider { background: none; border: 0; color: var(--gris); text-decoration: underline; cursor: pointer; font: inherit; font-size: .85rem; }
     .wa-flottant {
-      position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
-      background: #25d366; color: #fff; font-weight: 800; text-decoration: none;
-      padding: .85rem 1.2rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.25);
+      position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 25;
+      width: 60px; height: 60px; border-radius: 50%; background: var(--wa);
+      display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.3);
+      transition: opacity .2s;
     }
-    footer { padding-bottom: 5rem !important; }
-    footer { text-align: center; padding: 1.5rem 1rem 2rem; color: #4a5d4c; font-size: .9rem; }
+    .wa-flottant svg { width: 34px; height: 34px; fill: #fff; }
+    body.a-panier .wa-flottant { opacity: 0; pointer-events: none; }
+    .toast {
+      position: fixed; left: 50%; bottom: 6.5rem; transform: translateX(-50%);
+      background: var(--vert-fonce); color: #fff; padding: .6rem 1rem; border-radius: 999px;
+      font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 40;
+    }
+    .toast.visible { opacity: 1; }
+
+    @media (min-width: 700px) {
+      .panier { left: 50%; right: auto; bottom: 1rem; width: min(640px, 92vw); border-radius: 999px; transform: translate(-50%, 140%); padding: .6rem .6rem .6rem 1.5rem; }
+      .panier.visible { transform: translate(-50%, 0); }
+    }
+    /* Mobile : 2 produits par ligne, cartes compactes */
+    @media (max-width: 560px) {
+      .grille { grid-template-columns: 1fr 1fr; gap: .65rem; }
+      .produit .corps { padding: .6rem .6rem .7rem; gap: .4rem; }
+      .produit h3 { font-size: .95rem; line-height: 1.2; }
+      .prix { font-size: 1.05rem; padding: .1rem .5rem; }
+      .badge { font-size: .65rem; top: .4rem; left: .4rem; }
+      .quantite { flex-wrap: wrap; gap: .3rem; justify-content: space-between; }
+      .quantite button { width: 36px; height: 36px; font-size: 1.25rem; }
+      .quantite output { min-width: 0; flex: 1; font-size: .92rem; }
+      .quantite .sous-total { width: 100%; margin: 0; text-align: center; font-size: .8rem; }
+      .quantite .sous-total:empty { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-  <header>
-    <img src="assets/logo.png" alt="Logo Mon Poulet Frais">
+  <nav class="barre" aria-label="Barre principale">
+    <img src="assets/logo.png" alt="">
+    <strong>Mon Poulet <span>Frais</span></strong>
+    <a href="https://wa.me/22377532253" target="_blank" rel="noopener" data-wa>WhatsApp</a>
+  </nav>
+
+  <header class="hero">
+    <img src="assets/logo.png" alt="Logo Mon Poulet Frais" width="140" height="140">
     <h1>MON POULET <span>FRAIS</span></h1>
-    <p>La qualité à petit prix !</p>
+    <p class="slogan">La qualité à petit prix !</p>
     <ul class="atouts">
       <li>✓ Bien élevé</li>
       <li>✓ Bien nourri</li>
       <li>✓ Très savoureux</li>
+      <li>🛵 Livraison à Bamako</li>
     </ul>
+    <div class="cta">
+      <a class="btn btn-jaune" href="#au-kilo">Voir les prix</a>
+      <a class="btn btn-wa" href="https://wa.me/22377532253" target="_blank" rel="noopener" data-wa>💬 Commander sur WhatsApp</a>
+    </div>
   </header>
 
   <main>
-    <h2>Poulet au kilo</h2>
-    <div class="grille">
-      <div class="produit"><div class="nom">Poulet entier</div><div class="prix">2 500 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Blanc de poulet</div><div class="prix">5 000 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Cuisses de poulet</div><div class="prix">3 000 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Ailes de poulet</div><div class="prix">3 500 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Pilons</div><div class="prix">3 500 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Hauts de cuisses</div><div class="prix">3 000 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Carcasses</div><div class="prix">1 500 F <small>/ kg</small></div></div>
-      <div class="produit"><div class="nom">Gésier – Cœur – Foie</div><div class="prix">2 000 F <small>/ kg</small></div></div>
+    <p class="maj">Choisissez vos quantités avec <b>+</b> et envoyez votre commande sur WhatsApp en un clic.</p>
+
+    <div class="onglets">
+      <a href="#au-kilo">Au kilo</a>
+      <a href="#a-l-unite">À l'unité</a>
+      <a href="#contact">Contact</a>
     </div>
 
-    <h2>À l'unité</h2>
-    <div class="grille">
-      <div class="produit"><div class="nom">Poulet local</div><div class="prix">4 500 à 6 000 F <small>l'unité</small></div></div>
-      <div class="produit"><div class="nom">Pintade</div><div class="prix">6 500 F <small>l'unité</small></div></div>
-      <div class="produit"><div class="nom">Lapin</div><div class="prix">7 000 F <small>l'unité</small></div></div>
+    <h2 id="au-kilo">Poulet au kilo</h2>
+    <div class="grille" id="grille-kg"></div>
+
+    <h2 id="a-l-unite">Volaille &amp; lapin à l'unité</h2>
+    <div class="grille" id="grille-unite"></div>
+
+    <noscript>
+      <p style="margin-top:1rem">Activez JavaScript pour voir la liste des prix, ou consultez l'affiche ci-dessous.</p>
+    </noscript>
+
+    <h2>Comment commander ?</h2>
+    <div class="etapes">
+      <div class="etape"><strong>Choisissez</strong><p>Ajoutez vos produits et quantités avec les boutons + et −.</p></div>
+      <div class="etape"><strong>Envoyez sur WhatsApp</strong><p>Votre commande est écrite automatiquement : il suffit d'appuyer sur Envoyer.</p></div>
+      <div class="etape"><strong>Recevez chez vous</strong><p>Nous confirmons le prix et la livraison, partout à Bamako.</p></div>
     </div>
 
-    <section class="contact">
-      <div>📍 <strong>Kalaban Coura ACI</strong></div>
-      <div>🛵 Livraison possible partout à Bamako</div>
-      <div class="boutons">
-        <a class="btn" href="tel:+22377532253">📞 77 53 22 53</a>
-        <a class="btn wa" href="https://wa.me/22377532253?text=Bonjour%20Mon%20Poulet%20Frais%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">💬 Commander sur WhatsApp</a>
+    <section class="contact" id="contact">
+      <div class="infos">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Kalaban+Coura+ACI+Bamako" target="_blank" rel="noopener">📍 Kalaban Coura ACI, Bamako</a>
+        <span>🛵 Livraison partout à Bamako</span>
       </div>
-      <div><em>Achetez malin, mangez bien !</em></div>
+      <div class="cta">
+        <a class="btn btn-wa" href="https://wa.me/22377532253" target="_blank" rel="noopener" data-wa>💬 WhatsApp 77 53 22 53</a>
+        <a class="btn btn-blanc" href="tel:+22377532253">📞 Appeler</a>
+        <a class="btn btn-contour" href="https://www.facebook.com/monpouletfrais" target="_blank" rel="noopener">Facebook</a>
+        <button class="btn btn-contour" type="button" id="partager">↗ Partager</button>
+      </div>
+      <div class="slogan2">Achetez malin, mangez bien !</div>
     </section>
 
     <details>
@@ -129,8 +302,143 @@
     </details>
   </main>
 
-  <a class="wa-flottant" href="https://wa.me/22377532253?text=Bonjour%20Mon%20Poulet%20Frais%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">💬 WhatsApp 77 53 22 53</a>
+  <footer>© <span id="annee">2026</span> Mon Poulet Frais — Kalaban Coura ACI, Bamako</footer>
 
-  <footer>© Mon Poulet Frais — Bamako</footer>
+  <!-- Panier -->
+  <div class="panier" id="panier" role="region" aria-label="Votre commande" aria-live="polite">
+    <div class="resume">
+      <small id="panier-nb">0 article</small>
+      <strong id="panier-total">0 F</strong>
+      <button class="vider" type="button" id="vider">Vider</button>
+    </div>
+    <a class="btn btn-wa" id="commander" href="#" target="_blank" rel="noopener">💬 Commander</a>
+  </div>
+
+  <a class="wa-flottant" href="https://wa.me/22377532253" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp" data-wa>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+       PRIX : c'est ici qu'on modifie les produits et les prix.
+       unite "kg" -> vendu au kilo (par 0,5 kg) ; "unite" -> à la pièce.
+       prixMax : seulement si le prix est une fourchette.
+       ========================================================= */
+    const TELEPHONE_WA = "22377532253";
+    const PRODUITS = [
+      { id: "poulet-entier", nom: "Poulet entier",        prix: 2500, unite: "kg", badge: "Le moins cher" },
+      { id: "blanc",         nom: "Blanc de poulet",      prix: 5000, unite: "kg" },
+      { id: "cuisses",       nom: "Cuisses de poulet",    prix: 3000, unite: "kg", badge: "Populaire" },
+      { id: "ailes",         nom: "Ailes de poulet",      prix: 3500, unite: "kg" },
+      { id: "pilons",        nom: "Pilons",               prix: 3500, unite: "kg" },
+      { id: "hauts-cuisses", nom: "Hauts de cuisses",     prix: 3000, unite: "kg" },
+      { id: "carcasses",     nom: "Carcasses",            prix: 1500, unite: "kg" },
+      { id: "abats",         nom: "Gésier – Cœur – Foie", prix: 2000, unite: "kg" },
+      { id: "poulet-local",  nom: "Poulet local",         prix: 4500, prixMax: 6000, unite: "unite" },
+      { id: "pintade",       nom: "Pintade",              prix: 6500, unite: "unite" },
+      { id: "lapin",         nom: "Lapin",                prix: 7000, unite: "unite" },
+    ];
+
+    const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " F";
+    const fmtQte = (q, u) => u === "kg" ? q.toLocaleString("fr-FR") + " kg" : "× " + q;
+    const pas = p => p.unite === "kg" ? 0.5 : 1;
+
+    let panier = {};
+    try { panier = JSON.parse(localStorage.getItem("mpf-panier")) || {}; } catch (e) {}
+
+    function carte(p) {
+      const prix = p.prixMax ? `${fmt(p.prix).replace(" F", "")}–${fmt(p.prixMax)}` : fmt(p.prix);
+      const el = document.createElement("article");
+      el.className = "produit";
+      el.innerHTML = `
+        <div class="photo">
+          <img src="assets/produits/${p.id}.jpg" alt="${p.nom}" loading="lazy" width="400" height="225">
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+        </div>
+        <div class="corps">
+          <h3>${p.nom}</h3>
+          <div class="prix">${prix} <small>${p.unite === "kg" ? "/ kg" : "l'unité"}</small></div>
+          <div class="quantite">
+            <button type="button" class="moins" aria-label="Retirer ${p.nom}">−</button>
+            <output aria-live="polite"></output>
+            <button type="button" class="plus" aria-label="Ajouter ${p.nom}">+</button>
+            <span class="sous-total"></span>
+          </div>
+        </div>`;
+      el.querySelector(".moins").onclick = () => changer(p, -1);
+      el.querySelector(".plus").onclick = () => changer(p, +1);
+      p.el = el;
+      return el;
+    }
+
+    function changer(p, sens) {
+      const q = Math.max(0, Math.round(((panier[p.id] || 0) + sens * pas(p)) * 10) / 10);
+      if (q) panier[p.id] = q; else delete panier[p.id];
+      try { localStorage.setItem("mpf-panier", JSON.stringify(panier)); } catch (e) {}
+      afficher();
+    }
+
+    function afficher() {
+      let min = 0, max = 0, nb = 0;
+      const lignes = [];
+      for (const p of PRODUITS) {
+        const q = panier[p.id] || 0;
+        p.el.classList.toggle("choisi", q > 0);
+        p.el.querySelector("output").textContent = q ? fmtQte(q, p.unite) : "—";
+        p.el.querySelector(".moins").disabled = !q;
+        const st = q * p.prix, stMax = q * (p.prixMax || p.prix);
+        p.el.querySelector(".sous-total").textContent = q ? (stMax > st ? `${fmt(st)} – ${fmt(stMax)}` : fmt(st)) : "";
+        if (q) {
+          nb++; min += st; max += stMax;
+          lignes.push(`• ${p.nom} : ${p.unite === "kg" ? fmtQte(q, "kg") : q + (q > 1 ? " unités" : " unité")} (${stMax > st ? fmt(st) + " à " + fmt(stMax) : fmt(st)})`);
+        }
+      }
+      const total = max > min ? `${fmt(min)} – ${fmt(max)}` : fmt(min);
+      document.getElementById("panier-nb").textContent = `${nb} produit${nb > 1 ? "s" : ""} · total estimé`;
+      document.getElementById("panier-total").textContent = total;
+      document.getElementById("panier").classList.toggle("visible", nb > 0);
+      document.body.classList.toggle("a-panier", nb > 0);
+
+      const msg = [
+        "Bonjour Mon Poulet Frais 👋, je souhaite commander :",
+        ...lignes,
+        `Total estimé : ${total}`,
+        "",
+        "Nom : ",
+        "Quartier / adresse de livraison : ",
+      ].join("\n");
+      document.getElementById("commander").href = `https://wa.me/${TELEPHONE_WA}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // Lien WhatsApp simple avec message pré-rempli
+    const msgSimple = encodeURIComponent("Bonjour Mon Poulet Frais, je souhaite passer une commande.");
+    document.querySelectorAll("[data-wa]").forEach(a => a.href = `https://wa.me/${TELEPHONE_WA}?text=${msgSimple}`);
+
+    for (const p of PRODUITS) {
+      document.getElementById(p.unite === "kg" ? "grille-kg" : "grille-unite").appendChild(carte(p));
+    }
+    afficher();
+
+    document.getElementById("vider").onclick = () => {
+      panier = {};
+      try { localStorage.removeItem("mpf-panier"); } catch (e) {}
+      afficher();
+    };
+
+    const toast = t => {
+      const el = document.getElementById("toast");
+      el.textContent = t; el.classList.add("visible");
+      setTimeout(() => el.classList.remove("visible"), 2200);
+    };
+    document.getElementById("partager").onclick = async () => {
+      const data = { title: "Mon Poulet Frais — Nos prix", text: "La qualité à petit prix ! Livraison partout à Bamako.", url: location.href.split("#")[0] };
+      if (navigator.share) { try { await navigator.share(data); } catch (e) {} return; }
+      try { await navigator.clipboard.writeText(data.url); toast("Lien copié !"); }
+      catch (e) { prompt("Copiez le lien :", data.url); }
+    };
+    document.getElementById("annee").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
