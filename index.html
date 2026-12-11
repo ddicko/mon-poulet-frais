@@ -72,6 +72,12 @@
     details { margin-top: 1.5rem; }
     summary { cursor: pointer; color: var(--vert); font-weight: 700; }
     details img { width: 100%; max-width: 600px; display: block; margin: 1rem auto 0; border-radius: 10px; }
+    .wa-flottant {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 10;
+      background: #25d366; color: #fff; font-weight: 800; text-decoration: none;
+      padding: .85rem 1.2rem; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    }
+    footer { padding-bottom: 5rem !important; }
     footer { text-align: center; padding: 1.5rem 1rem 2rem; color: #4a5d4c; font-size: .9rem; }
   </style>
 </head>
@@ -112,7 +118,7 @@
       <div>🛵 Livraison possible partout à Bamako</div>
       <div class="boutons">
         <a class="btn" href="tel:+22377532253">📞 77 53 22 53</a>
-        <a class="btn wa" href="https://wa.me/22377532253">WhatsApp</a>
+        <a class="btn wa" href="https://wa.me/22377532253?text=Bonjour%20Mon%20Poulet%20Frais%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">💬 Commander sur WhatsApp</a>
       </div>
       <div><em>Achetez malin, mangez bien !</em></div>
     </section>
@@ -122,6 +128,8 @@
       <img src="assets/affiche_prix.jpeg" alt="Affiche des prix Mon Poulet Frais" loading="lazy">
     </details>
   </main>
+
+  <a class="wa-flottant" href="https://wa.me/22377532253?text=Bonjour%20Mon%20Poulet%20Frais%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">💬 WhatsApp 77 53 22 53</a>
 
   <footer>© Mon Poulet Frais — Bamako</footer>
 </body>
