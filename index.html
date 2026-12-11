@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon Poulet Frais — Nos prix</title>
+  <meta name="description" content="Mon Poulet Frais : la qualité à petit prix ! Poulet entier, cuisses, ailes, gésiers… Livraison partout à Bamako.">
+  <link rel="icon" href="assets/logo.png">
+  <style>
+    :root {
+      --vert: #1f6b2c;
+      --vert-fonce: #124a1b;
+      --vert-clair: #e8f5e3;
+      --jaune: #ffe14d;
+      --texte: #1b2a1d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texte);
+      background: var(--vert-clair);
+      line-height: 1.4;
+    }
+    header {
+      background: linear-gradient(160deg, var(--vert) 0%, var(--vert-fonce) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 1rem 2rem;
+    }
+    header img { width: 120px; height: 120px; border-radius: 50%; background: #fff; }
+    header h1 { font-size: 2rem; margin-top: .5rem; letter-spacing: .02em; }
+    header h1 span { color: var(--jaune); font-style: italic; }
+    header p { font-size: 1.1rem; font-style: italic; opacity: .95; }
+    .atouts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
+    .atouts li {
+      list-style: none; background: var(--jaune); color: var(--vert-fonce);
+      font-weight: 700; padding: .3rem .8rem; border-radius: 999px; font-size: .9rem;
+    }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
+    h2 { color: var(--vert); font-size: 1.3rem; margin: 1.5rem 0 .75rem; }
+    h2:first-child { margin-top: 0; }
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .75rem;
+    }
+    .produit {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+      display: flex; flex-direction: column;
+    }
+    .produit .nom {
+      background: var(--vert); color: #fff; font-weight: 700;
+      padding: .7rem .9rem; font-size: 1.05rem;
+    }
+    .produit .prix {
+      padding: .8rem .9rem; font-size: 1.35rem; font-weight: 800; color: var(--vert-fonce);
+      font-variant-numeric: tabular-nums;
+    }
+    .produit .prix small { font-size: .85rem; font-weight: 600; color: #4a5d4c; }
+    .contact {
+      margin-top: 2rem; background: var(--vert); color: #fff; border-radius: 14px;
+      padding: 1.25rem; display: grid; gap: .75rem; text-align: center;
+    }
+    .contact a.btn {
+      display: inline-block; background: var(--jaune); color: var(--vert-fonce);
+      font-weight: 800; text-decoration: none; padding: .75rem 1.25rem;
+      border-radius: 999px; font-size: 1.2rem;
+    }
+    .contact .boutons { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+    .contact a.btn.wa { background: #25d366; color: #fff; }
+    details { margin-top: 1.5rem; }
+    summary { cursor: pointer; color: var(--vert); font-weight: 700; }
+    details img { width: 100%; max-width: 600px; display: block; margin: 1rem auto 0; border-radius: 10px; }
+    footer { text-align: center; padding: 1.5rem 1rem 2rem; color: #4a5d4c; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Logo Mon Poulet Frais">
+    <h1>MON POULET <span>FRAIS</span></h1>
+    <p>La qualité à petit prix !</p>
+    <ul class="atouts">
+      <li>✓ Bien élevé</li>
+      <li>✓ Bien nourri</li>
+      <li>✓ Très savoureux</li>
+    </ul>
+  </header>
+
+  <main>
+    <h2>Poulet au kilo</h2>
+    <div class="grille">
+      <div class="produit"><div class="nom">Poulet entier</div><div class="prix">2 500 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Blanc de poulet</div><div class="prix">5 000 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Cuisses de poulet</div><div class="prix">3 000 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Ailes de poulet</div><div class="prix">3 500 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Pilons</div><div class="prix">3 500 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Hauts de cuisses</div><div class="prix">3 000 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Carcasses</div><div class="prix">1 500 F <small>/ kg</small></div></div>
+      <div class="produit"><div class="nom">Gésier – Cœur – Foie</div><div class="prix">2 000 F <small>/ kg</small></div></div>
+    </div>
+
+    <h2>À l'unité</h2>
+    <div class="grille">
+      <div class="produit"><div class="nom">Poulet local</div><div class="prix">4 500 à 6 000 F <small>l'unité</small></div></div>
+      <div class="produit"><div class="nom">Pintade</div><div class="prix">6 500 F <small>l'unité</small></div></div>
+      <div class="produit"><div class="nom">Lapin</div><div class="prix">7 000 F <small>l'unité</small></div></div>
+    </div>
+
+    <section class="contact">
+      <div>📍 <strong>Kalaban Coura ACI</strong></div>
+      <div>🛵 Livraison possible partout à Bamako</div>
+      <div class="boutons">
+        <a class="btn" href="tel:+22377532253">📞 77 53 22 53</a>
+        <a class="btn wa" href="https://wa.me/22377532253">WhatsApp</a>
+      </div>
+      <div><em>Achetez malin, mangez bien !</em></div>
+    </section>
+
+    <details>
+      <summary>Voir l'affiche complète</summary>
+      <img src="assets/affiche_prix.jpeg" alt="Affiche des prix Mon Poulet Frais" loading="lazy">
+    </details>
+  </main>
+
+  <footer>© Mon Poulet Frais — Bamako</footer>
+</body>
+</html>
